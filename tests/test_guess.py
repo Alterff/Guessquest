@@ -1,4 +1,4 @@
-from guess import calculate_score,stat_division,get_hint,check_History
+from guess import calculate_score,stat_division,get_hint,check_History,cp_update_range
 import pytest 
 
 @pytest.mark.parametrize(
@@ -76,3 +76,20 @@ History_v9={"version": 1, "games": [{"won": True, "score": 10, "tries": 85, "dif
 
 def test_check_History(History,expected):
     assert(check_History(History))==expected
+
+
+@pytest.mark.parametrize(
+    "num,hint,low,High,expected",
+    [
+        (13,"C",5,25,(5,13)),
+        (2,"B",1,3,(3,3))
+    ]
+    
+)
+
+def test_cp_update_range(num,hint,low,High,expected):
+    
+    assert cp_update_range(num,hint,low,High)==expected
+
+
+
